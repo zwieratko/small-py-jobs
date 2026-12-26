@@ -4,6 +4,8 @@
 0644 scripts/common.py common.py
 0755 scripts/log_rotate.sh log_rotate.sh
 
+0644 scripts/day_info/day_info.py day_info/day_info.py
+0755 scripts/day_info/dayinfo.sh day_info/dayinfo.sh
 0755 scripts/moon_phase/moonphase.sh moon_phase/moonphase.sh
 
 0644 scripts/owm2zwerimex/owm_all.py owm2zwerimex/owm_all.py

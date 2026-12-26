@@ -16,6 +16,7 @@ from enviro import w_name  # noqa: E402
 
 OWM_FORECAST_URL = "https://api.openweathermap.org/data/2.5/forecast"
 HTTP_TIMEOUT = 15
+DAYINFO_SCRIPT = common.SCRIPTS_DIR / "day_info" / "dayinfo.sh"
 MOONPHASE_SCRIPT = common.SCRIPTS_DIR / "moon_phase" / "moonphase.sh"
 
 # (city, latitude, longitude)
@@ -31,6 +32,18 @@ LIST_OF_DESTINATIONS = [
 
 def unix_epoch_to_string(unix_epoch: int) -> str:
     return datetime.datetime.fromtimestamp(unix_epoch).strftime("%d.%m./%H:%M:%S")
+
+
+def get_day_info() -> str:
+    try:
+        return subprocess.check_output(
+            [str(DAYINFO_SCRIPT)],
+            text=True,
+            timeout=15,
+        ).strip()
+    except Exception as exc:
+        print(f"{common.timestamp()} WARN dayinfo failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return ""
 
 
 def get_moon_info() -> str:
@@ -53,13 +66,17 @@ def main() -> int:
     contact_email = os.environ.get("RAIN_ALERT_CONTACT_EMAIL", "").strip()
     signature = os.environ.get("RAIN_ALERT_SIGNATURE", "PyBot :)").strip()
 
+    day_info = get_day_info()
     moon_info = get_moon_info()
-    parts = [
-        "Praje sa prekrásne dobré ránko :) \n\n",
-        f"{moon_info}\n",
+    parts = ["Praje sa prekrásne dobré ránko :) \n\n"]
+    if day_info:
+        parts.append(f"{day_info}\n\n")
+    if moon_info:
+        parts.append(f"{moon_info}\n")
+    parts.extend([
         "--------------------------------\n\n",
         "Predpoveď na najbližších 24 hodín.\n\n",
-    ]
+    ])
 
     session = common.create_http_session()
 

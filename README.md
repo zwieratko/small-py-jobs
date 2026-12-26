@@ -8,7 +8,8 @@ Small scheduled Python and shell jobs developed locally and deployed atomically 
 | --- | --- | --- |
 | `scripts/owm2zwerimex/` | Every 15 min (`*/15 * * * *`) | Fetches current OpenWeatherMap data for configured coordinates and pushes measurements to the collector endpoint. |
 | `scripts/motivational_email/` | Weekdays 05:00 (`0 5 * * 1-5`) | Sends a daily motivational quote email via SMTP. |
-| `scripts/rain_alert/` | Daily 06:00 (`0 6 * * *`) | Sends a 24-hour OpenWeatherMap forecast for selected Slovak cities together with the current moon phase. |
+| `scripts/rain_alert/` | Daily 06:00 (`0 6 * * *`) | Sends a 24-hour OpenWeatherMap forecast for selected Slovak cities together with Slovak name day/holiday info and moon phase. |
+| `scripts/day_info/` | Called by `rain_alert` | Standalone script (`dayinfo.sh`) printing Slovak weekday, name day, and public holiday info via `ktomameniny.sk` with graceful offline fallback. |
 | `scripts/moon_phase/` | Called by `rain_alert` | POSIX `sh` + `awk` moon phase calculator (`moonphase.sh`). |
 | `scripts/log_rotate.sh` | 1st of month 00:02 (`2 0 1 * *`) | Monthly log rotation: keeps current month (`run.log`) and previous month (`run-YYYY-MM.log`) uncompressed, gzips older months (`run-YYYY-MM.log.gz`). |
 

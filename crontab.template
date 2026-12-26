@@ -1,0 +1,5 @@
+# Managed by small-py-jobs deploy.sh — edit crontab.template locally instead.
+*/15 * * * * {{REMOTE_BASE}}/owm2zwerimex/start_owm_all.sh >> {{REMOTE_BASE}}/owm2zwerimex/run.log 2>&1
+0 5 * * 1-5 {{REMOTE_BASE}}/motivational_email/start_motivational.sh >> {{REMOTE_BASE}}/motivational_email/run.log 2>&1
+0 6 * * * {{REMOTE_BASE}}/rain_alert/start_rain_alert.sh >> {{REMOTE_BASE}}/rain_alert/run.log 2>&1
+2 0 1 * * {{REMOTE_BASE}}/log_rotate.sh >> {{REMOTE_BASE}}/log_rotate.log 2>&1

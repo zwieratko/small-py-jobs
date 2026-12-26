@@ -1,0 +1,22 @@
+# Local secrets and deployment config (NEVER commit)
+.deploy.env
+secrets.env
+.env
+*.local.env
+
+# Temporary staging / import directories
+_staging/
+
+# Runtime logs and rotated archives
+*.log
+*.log.gz
+
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# macOS metadata
+.DS_Store

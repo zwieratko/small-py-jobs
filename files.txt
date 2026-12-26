@@ -1,0 +1,19 @@
+# Deployment manifest for deploy.sh
+# Format: <mode> <repo-relative-src> <remote-base-relative-dest>
+
+0644 scripts/common.py common.py
+0755 scripts/log_rotate.sh log_rotate.sh
+
+0755 scripts/moon_phase/moonphase.sh moon_phase/moonphase.sh
+
+0644 scripts/owm2zwerimex/owm_all.py owm2zwerimex/owm_all.py
+0755 scripts/owm2zwerimex/start_owm_all.sh owm2zwerimex/start_owm_all.sh
+
+0644 scripts/motivational_email/motivational.py motivational_email/motivational.py
+0755 scripts/motivational_email/start_motivational.sh motivational_email/start_motivational.sh
+0644 scripts/motivational_email/kratke_motivacne_citaty.txt motivational_email/kratke_motivacne_citaty.txt
+0644 scripts/motivational_email/motivacne_citaty.txt motivational_email/motivacne_citaty.txt
+
+0644 scripts/rain_alert/enviro.py rain_alert/enviro.py
+0644 scripts/rain_alert/rain_alert.py rain_alert/rain_alert.py
+0755 scripts/rain_alert/start_rain_alert.sh rain_alert/start_rain_alert.sh
